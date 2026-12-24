@@ -23,6 +23,8 @@ export const site = {
   primaryHref: '#projects',
   secondaryCta: "Let's Connect",
   secondaryHref: '#contact',
+  resumeCta: 'View Resume',
+  resumeHref: '/Mustafa-Burhanuddin-Resume.pdf',
   email: 'burhanuddinmustafa435@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mustafa-burhanuddin-190282375/',
   github: 'https://github.com/Mustafa213-mb',
