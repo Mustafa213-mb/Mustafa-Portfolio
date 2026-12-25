@@ -13,7 +13,6 @@ const UI_LAB_CONFIG = {
     radius: 16,
     accent: '#9ad7ff',
     spacing: 'default',
-    theme: 'dark',
     buttonState: 'default',
     viewport: 'desktop',
   },
@@ -182,6 +181,9 @@ function ApiLedDiagram() {
 
 function UiLab() {
   const [settings, setSettings] = useState(UI_LAB_CONFIG.defaultState)
+  const [siteTheme, setSiteTheme] = useState(
+    () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+  )
   const [frameWidth, setFrameWidth] = useState(0)
   const [copyStatus, setCopyStatus] = useState('')
   const [flashingLines, setFlashingLines] = useState([])
@@ -189,9 +191,17 @@ function UiLab() {
   const flashTimer = useRef(0)
   const copyTimer = useRef(0)
   const reducedMotion = prefersReducedMotion()
-  const css = generateUiCss(settings)
+  const css = generateUiCss({ ...settings, theme: siteTheme })
   const lines = css.split('\n')
   const previousCss = useRef(css)
+
+  useEffect(() => {
+    const root = document.documentElement
+    const syncTheme = () => setSiteTheme(root.dataset.theme === 'light' ? 'light' : 'dark')
+    const observer = new MutationObserver(syncTheme)
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const node = previewArea.current
@@ -290,7 +300,7 @@ function UiLab() {
                 <span className="font-mono text-[9px] text-faint">ui-lab.local</span>
                 <span className="font-mono text-[9px] text-accent">{viewportText}</span>
               </div>
-              <div className={`ui-lab-frame-content ${settings.theme}`} aria-live="off">
+              <div className={`ui-lab-frame-content ${siteTheme}`} aria-live="off">
                 <article className="ui-lab-preview-card" data-state={settings.buttonState}>
                   <div className="ui-lab-preview-art" aria-hidden="true">
                     <span />
@@ -372,22 +382,12 @@ function UiLab() {
           </fieldset>
 
           <div className="grid grid-cols-2 gap-3">
-            <fieldset>
-              <legend className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute">Preview theme</legend>
-              <div className="ui-lab-segments mt-2">
-                {['dark', 'light'].map((theme) => (
-                  <button
-                    key={theme}
-                    type="button"
-                    className="ui-lab-segment-button"
-                    aria-pressed={settings.theme === theme}
-                    onClick={() => update('theme', theme)}
-                  >
-                    {theme}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute">Website theme</p>
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-accent" role="status">
+                {siteTheme} · synced
+              </p>
+            </div>
             <fieldset>
               <legend className="font-mono text-[10px] uppercase tracking-[0.14em] text-mute">Button state</legend>
               <div className="ui-lab-segments two-up mt-2">
