@@ -932,7 +932,21 @@ html[data-theme="light"] .orbit-tooltip {
 }
 
 html[data-theme="light"] .project-card-shade {
-  background: transparent;
+  background: linear-gradient(
+    to top,
+    rgba(247, 245, 239, 0.96) 0%,
+    rgba(247, 245, 239, 0.94) 34%,
+    rgba(247, 245, 239, 0.16) 72%,
+    rgba(247, 245, 239, 0.04) 100%
+  );
+}
+
+html[data-theme="light"] .project-card-content {
+  margin: -1.5rem;
+  padding: 1.5rem;
+  border-top: 1px solid rgba(23, 24, 29, 0.12);
+  background: rgba(247, 245, 239, 0.96);
+  backdrop-filter: blur(12px);
 }
 
 html[data-theme="light"] .project-mini-shade {

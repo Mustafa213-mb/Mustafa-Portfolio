@@ -71,7 +71,7 @@ function ProjectLink({ href, children }) {
       href={href}
       target="_blank"
       rel="noreferrer noopener"
-      className="inline-flex items-center gap-1 text-paper transition-colors hover:text-accent"
+      className="pointer-events-auto relative inline-flex items-center gap-1 text-paper transition-colors hover:text-accent"
     >
       {children}
       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -132,8 +132,15 @@ export default function Projects() {
                 ) : null}
               </div>
               <div className="project-card-shade pointer-events-none absolute inset-0" />
+              <a
+                href={project.live || project.github}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`Open ${project.title}`}
+                className="absolute inset-0 z-10 rounded-[inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[-4px]"
+              />
 
-              <div className="relative">
+              <div className="project-card-content pointer-events-none relative z-20">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
                   {project.number}
                   <span className="mx-2 text-faint">/</span>
@@ -148,9 +155,9 @@ export default function Projects() {
                       href={project.live || project.github}
                       target="_blank"
                       rel="noreferrer noopener"
-                      aria-label={`View Live Project: ${project.title}`}
-                      title="View Live Project"
-                      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 text-paper transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-accent hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                      aria-label={`${project.live ? 'Open Live Project' : 'View Project Code'}: ${project.title}`}
+                      title={project.live ? 'Open Live Project' : 'View Project Code'}
+                      className="pointer-events-auto relative grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 text-paper transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-accent hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                     >
                       <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                     </a>

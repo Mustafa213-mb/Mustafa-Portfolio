@@ -10,7 +10,7 @@ export const projectsSection = {
   kicker: 'Projects',
   title: 'Built for the interface and the systems behind it.',
   intro:
-    'An art of frontend, animation, dashboard, and design work.',
+    'A collection of frontend interfaces, motion experiments, dashboards, and integration projects.',
 }
 
 export const projects = [
